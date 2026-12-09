@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.agri.mapper.ProductMapper">
+<sql id="filters"><where>
+ <if test="publicOnly == true">p.status='APPROVED' AND p.supply_date &gt;= CURRENT_DATE AND u.enabled=1 AND c.enabled=1</if>
+ <if test="owner_id != null">AND p.owner_id=#{owner_id}</if>
+ <if test="name != null and name != ''">AND p.name LIKE CONCAT('%',#{name},'%')</if>
+ <if test="origin != null and origin != ''">AND p.origin LIKE CONCAT('%',#{origin},'%')</if>
+ <if test="category_id != null and category_id != ''">AND p.category_id=#{category_id}</if>
+ <if test="status != null and status != ''">AND p.status=#{status}</if>
+ <if test="min_price != null and min_price != ''">AND p.price &gt;= #{min_price}</if>
+ <if test="max_price != null and max_price != ''">AND p.price &lt;= #{max_price}</if>
+ <if test="since != null and since != ''">AND p.created_at &gt;= #{since}</if>
+ </where></sql>
+  <select id="findById" resultType="map">SELECT p.*,c.name category_name,c.enabled category_enabled,u.name owner_name,u.enabled owner_enabled FROM products p JOIN categories c ON c.id=p.category_id JOIN users u ON u.id=p.owner_id WHERE p.id=#{id}</select>
+  <select id="lock" resultType="map">SELECT * FROM products WHERE id=#{id} FOR UPDATE</select>
+  <select id="list" resultType="map">SELECT p.*,c.name category_name,u.name owner_name FROM products p JOIN categories c ON c.id=p.category_id JOIN users u ON u.id=p.owner_id <include refid="filters"/> ORDER BY p.created_at DESC,p.id DESC LIMIT #{size} OFFSET #{offset}</select>
+  <select id="countFiltered" resultType="long">SELECT COUNT(*) FROM products p JOIN categories c ON c.id=p.category_id JOIN users u ON u.id=p.owner_id <include refid="filters"/></select>
+  <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">INSERT INTO products(owner_id,category_id,name,origin,quantity,unit,price,supply_start,supply_date,reason,image,phone) VALUES(#{owner_id},#{category_id},#{name},#{origin},#{quantity},#{unit},#{price},#{supply_start},#{supply_date},#{reason},#{image},#{phone})</insert>
+  <update id="update">UPDATE products SET category_id=#{category_id},name=#{name},origin=#{origin},quantity=#{quantity},unit=#{unit},price=#{price},supply_start=#{supply_start},supply_date=#{supply_date},reason=#{reason},image=#{image},phone=#{phone},status='PENDING' WHERE id=#{id}</update>
+  <update id="updateStatus">UPDATE products SET status=#{status} WHERE id=#{id}</update>
+  <select id="count" resultType="long">SELECT COUNT(*) FROM products</select>
+  <select id="countByStatus" resultType="long">SELECT COUNT(*) FROM products WHERE status=#{status}</select>
+  <select id="byCategory" resultType="map">SELECT c.name,COUNT(p.id) total FROM categories c LEFT JOIN products p ON c.id=p.category_id GROUP BY c.id,c.name ORDER BY c.id</select>
+</mapper>

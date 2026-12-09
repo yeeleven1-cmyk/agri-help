@@ -1,0 +1,25 @@
+-- Optional demonstration data, for a fresh agri_help database only.
+USE agri_help;
+START TRANSACTION;
+INSERT INTO users(id,username,password,name,phone,role) VALUES(1,'admin','Wf2f2esxrvQ5pqgJr4sBCA==:LRnGoJfEq0o50Q20uOmb+EASUYlmOqLs8bwmBKIYEpI=','平台管理员','13800000001','ADMIN');
+INSERT INTO users(id,username,password,name,phone,role) VALUES(2,'farmer','Je3xQDa5I9vMR0yrnNe89w==:gmEqB2fHf31kz3QcaKg839AZgL5xupWFMLmt447ei1E=','演示农户','13800000002','FARMER');
+INSERT INTO users(id,username,password,name,phone,role) VALUES(3,'buyer','FL0XMwBGwHzkhLKmzT+Cgw==:xBzt7YIpyw1DARU5KGRxFRwMKsoD8AkS+XPnyGK9dAk=','演示采购方','13800000003','BUYER');
+INSERT INTO categories(id,name,description,enabled) VALUES(1,'新鲜水果','当季水果与果园供应',1);
+INSERT INTO categories(id,name,description,enabled) VALUES(2,'时令蔬菜','新鲜蔬菜与根茎类',1);
+INSERT INTO categories(id,name,description,enabled) VALUES(3,'粮油米面','粮食与农产品初加工品',1);
+INSERT INTO categories(id,name,description,enabled) VALUES(4,'禽蛋副食','禽蛋等农副产品',1);
+INSERT INTO categories(id,name,description,enabled) VALUES(5,'其他农产','其他待对接农产品',1);
+INSERT INTO products(id,owner_id,category_id,name,origin,quantity,unit,price,supply_start,supply_date,reason,phone,status) VALUES(1,2,1,'枝头晚熟蜜橘','湖南·怀化',2300,'斤',1.5,CURRENT_DATE,DATE_ADD(CURRENT_DATE,INTERVAL 17 DAY),'【演示数据】集中上市，欢迎联系洽谈。本记录仅供系统功能演示。','13800000002','APPROVED');
+INSERT INTO reviews(product_id,admin_id,result,comment) VALUES(1,1,'APPROVED','演示记录，已完成初始化审核');
+INSERT INTO products(id,owner_id,category_id,name,origin,quantity,unit,price,supply_start,supply_date,reason,phone,status) VALUES(2,2,2,'高山脆甜白萝卜','湖北·恩施',2800,'斤',2.0,CURRENT_DATE,DATE_ADD(CURRENT_DATE,INTERVAL 20 DAY),'【演示数据】集中上市，欢迎联系洽谈。本记录仅供系统功能演示。','13800000002','APPROVED');
+INSERT INTO reviews(product_id,admin_id,result,comment) VALUES(2,1,'APPROVED','演示记录，已完成初始化审核');
+INSERT INTO products(id,owner_id,category_id,name,origin,quantity,unit,price,supply_start,supply_date,reason,phone,status) VALUES(3,2,2,'当季红心蜜薯','河南·开封',3300,'斤',2.5,CURRENT_DATE,DATE_ADD(CURRENT_DATE,INTERVAL 23 DAY),'【演示数据】集中上市，欢迎联系洽谈。本记录仅供系统功能演示。','13800000002','APPROVED');
+INSERT INTO reviews(product_id,admin_id,result,comment) VALUES(3,1,'APPROVED','演示记录，已完成初始化审核');
+INSERT INTO products(id,owner_id,category_id,name,origin,quantity,unit,price,supply_start,supply_date,reason,phone,status) VALUES(4,2,1,'果园清甜脆梨','河北·赵县',3800,'斤',3.0,CURRENT_DATE,DATE_ADD(CURRENT_DATE,INTERVAL 26 DAY),'【演示数据】集中上市，欢迎联系洽谈。本记录仅供系统功能演示。','13800000002','APPROVED');
+INSERT INTO reviews(product_id,admin_id,result,comment) VALUES(4,1,'APPROVED','演示记录，已完成初始化审核');
+INSERT INTO products(id,owner_id,category_id,name,origin,quantity,unit,price,supply_start,supply_date,reason,phone,status) VALUES(5,2,3,'农家新收稻米','江西·吉安',4300,'斤',3.5,CURRENT_DATE,DATE_ADD(CURRENT_DATE,INTERVAL 29 DAY),'【演示数据】集中上市，欢迎联系洽谈。本记录仅供系统功能演示。','13800000002','APPROVED');
+INSERT INTO reviews(product_id,admin_id,result,comment) VALUES(5,1,'APPROVED','演示记录，已完成初始化审核');
+INSERT INTO products(id,owner_id,category_id,name,origin,quantity,unit,price,supply_start,supply_date,reason,phone,status) VALUES(6,2,2,'露地鲜采大白菜','山东·潍坊',4800,'斤',4.0,CURRENT_DATE,DATE_ADD(CURRENT_DATE,INTERVAL 32 DAY),'【演示数据】集中上市，欢迎联系洽谈。本记录仅供系统功能演示。','13800000002','PENDING');
+INSERT INTO notices(title,content,admin_id,status) VALUES('平台使用说明','本平台提供农产品滞销登记与助农信息撮合。演示记录仅供体验，实际对接请核实产品和联系方式。',1,'PUBLISHED');
+UPDATE products SET image=CASE category_id WHEN 1 THEN '/demo/fruit.svg' WHEN 2 THEN '/demo/vegetable.svg' ELSE '/demo/grain.svg' END WHERE id BETWEEN 1 AND 6;
+COMMIT;

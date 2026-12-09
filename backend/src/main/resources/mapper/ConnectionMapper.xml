@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.agri.mapper.ConnectionMapper">
+  <select id="findById" resultType="map">SELECT a.*,p.owner_id FROM applications a JOIN products p ON p.id=a.product_id WHERE a.id=#{id}</select>
+  <select id="lock" resultType="map">SELECT a.*,p.owner_id FROM applications a JOIN products p ON p.id=a.product_id WHERE a.id=#{id} FOR UPDATE</select>
+  <select id="countActive" resultType="long">SELECT COUNT(*) FROM applications WHERE product_id=#{product_id} AND status IN ('PENDING','ACCEPTED') <if test="buyer_id != null">AND buyer_id=#{buyer_id}</if></select>
+  <select id="list" resultType="map">SELECT a.*,p.name product_name,p.unit,p.owner_id,p.phone farmer_phone,u.name buyer_name FROM applications a JOIN products p ON p.id=a.product_id JOIN users u ON u.id=a.buyer_id
+ <where><if test="owner_id != null">p.owner_id=#{owner_id}</if><if test="buyer_id != null">a.buyer_id=#{buyer_id}</if></where> ORDER BY a.id DESC</select>
+  <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">INSERT INTO applications(product_id,buyer_id,quantity,note,phone) VALUES(#{product_id},#{buyer_id},#{quantity},#{note},#{phone})</insert>
+  <update id="updateStatus">UPDATE applications SET status=#{status} WHERE id=#{id}</update>
+  <select id="count" resultType="long">SELECT COUNT(*) FROM applications</select>
+  <select id="countCompleted" resultType="long">SELECT COUNT(*) FROM applications WHERE status='COMPLETED'</select>
+</mapper>

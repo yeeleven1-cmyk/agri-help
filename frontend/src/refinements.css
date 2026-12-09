@@ -1,0 +1,30 @@
+.hero > div:first-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.hero h1 {
+  margin: 0 0 28px;
+}
+
+.nav-divider {
+  border-top: 1px solid var(--line);
+  margin: 20px 14px;
+}
+
+.content {
+  padding-bottom: 36px;
+}
+
+.notice-date {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .nav-divider {
+    display: none;
+  }
+}

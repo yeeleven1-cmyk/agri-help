@@ -1,0 +1,4 @@
+# Copy this file to application-local.properties and fill the password locally.
+# The actual local configuration is ignored by Git. Never commit your password.
+spring.datasource.username=root
+spring.datasource.password=
